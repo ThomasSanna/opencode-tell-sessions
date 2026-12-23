@@ -1,10 +1,6 @@
 /**
- * Runtime-agnostic session model.
- *
- * Both the V1 (`@opencode-ai/sdk`) and V2 (`SessionInfo`) session objects
- * differ in shape. Every runtime adapter maps its own session type into this
- * normalized view so the pure logic in `helpers.ts` never depends on a
- * specific OpenCode version.
+ * Normalized session model used across the runtime adapter, `helpers.ts` and
+ * `service.ts`, so pure logic never depends on SDK types.
  */
 export interface SessionView {
   id: string;

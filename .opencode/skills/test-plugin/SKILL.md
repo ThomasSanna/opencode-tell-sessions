@@ -18,12 +18,15 @@ This skill covers how to verify changes to the `opencode-tell-sessions` plugin.
 bun test
 ```
 
-All tests must pass. There are 4 test files under `test/`:
+All tests must pass. There are 7 test files under `test/`:
 
-- `test/smoke.test.ts` — the plugin entry exports exactly `plugin` + default
+- `test/smoke.test.ts` — the plugin entry exports only the V2 default plugin
+- `test/v2-adapter.test.ts` — tool registration and Standard JSON Schema compilation
 - `test/helpers.test.ts` — pure helper functions
 - `test/search.test.ts` — `session_search` formatting and guard behavior
 - `test/send.test.ts` — `session_send` DM formatting
+- `test/service.test.ts` — search/send service logic
+- `test/text.test.ts` — error rendering
 
 ## Run the typechecker
 
@@ -36,16 +39,14 @@ no `@ts-expect-error`.
 
 ## Verify the plugin entry (critical rule)
 
-The OpenCode v1 loader iterates **every exported function** in the entry file
-as a candidate plugin. `src/index.ts` MUST therefore export ONLY:
+The OpenCode V2 loader reads the default export built with `Plugin.define`.
+`src/index.ts` MUST therefore export ONLY the default plugin; keep helpers in
+`src/helpers.ts` and adapters/runtimes in their own modules.
 
-```ts
-export const plugin = { ... };
-export default plugin;
-```
-
-If the loader crashes with `error="{} is not iterable"`, some helper was
-exported from `src/index.ts` — move it to `src/helpers.ts` instead.
+Tool inputs use Zod 4 schemas (`z.strictObject`). Zod must stay on 4.x with
+`~standard.jsonSchema` support — `test/v2-adapter.test.ts` fails if the
+installed version cannot compile the tool inputs, which would make OpenCode
+report `plugin failed` with `Tool ... can't produce JSON Schema`.
 
 ## Local smoke test against a real OpenCode instance
 
@@ -53,7 +54,7 @@ exported from `src/index.ts` — move it to `src/helpers.ts` instead.
 
    ```json
    {
-     "plugin": ["./src/index.ts"]
+     "plugins": ["./src/index.ts"]
    }
    ```
 

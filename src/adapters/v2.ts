@@ -1,5 +1,5 @@
-import { Plugin } from "@opencode-ai/plugin";
-import { Schema } from "effect";
+import { Plugin } from "@opencode/plugin";
+import { z } from "zod";
 import { createV2Runtime } from "../runtime/v2.js";
 import { runSearch, runSend } from "../service.js";
 import {
@@ -12,8 +12,9 @@ import {
  * OpenCode V2 plugin adapter.
  *
  * V2 loads a module's default export built with `Plugin.define`. Tools are
- * registered through `ctx.tool.transform(tools.add(...))` with standard
- * schemas; the executor returns model-visible `content`.
+ * registered through `ctx.tool.transform(tools.add(...))` with Zod schemas
+ * (Standard Schema / Standard JSON Schema); the executor returns model-visible
+ * `content`.
  */
 export const v2plugin = Plugin.define({
   id: "opencode-tell-sessions",
@@ -24,9 +25,17 @@ export const v2plugin = Plugin.define({
       tools.add({
         name: "session_search",
         description: SEARCH_TOOL_DESCRIPTION,
-        input: Schema.Struct({
-          query: Schema.String,
-          limit: Schema.optional(Schema.Number),
+        input: z.strictObject({
+          query: z
+            .string()
+            .describe("Text to search: title, content keyword, or description"),
+          limit: z
+            .number()
+            .int()
+            .min(1)
+            .max(20)
+            .optional()
+            .describe("Maximum number of sessions (default 10)"),
         }),
         async execute(input, context) {
           try {
@@ -41,9 +50,9 @@ export const v2plugin = Plugin.define({
       tools.add({
         name: "session_send",
         description: SEND_TOOL_DESCRIPTION,
-        input: Schema.Struct({
-          target: Schema.String,
-          message: Schema.String,
+        input: z.strictObject({
+          target: z.string().describe("Title of the target session (or its id)"),
+          message: z.string().describe("Content of the message to send"),
         }),
         async execute(input, context) {
           try {

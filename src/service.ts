@@ -16,11 +16,11 @@ import {
 import type { SessionView } from "./model.js";
 import type { SessionRuntime } from "./runtime.js";
 
-/** Default and cap for `session_search` results; the cap mirrors the V1 schema's `.max(20)`. */
+/** Default and cap for `session_search` results; the cap mirrors the tool schema's `.max(20)`. */
 const SEARCH_LIMIT_DEFAULT = 10;
 const SEARCH_LIMIT_MAX = 20;
 
-/** Normalize the user-supplied limit so V1 and V2 adapters behave identically. */
+/** Normalize the user-supplied limit defensively, even when schema validation is bypassed. */
 function normalizeLimit(limit: number | undefined): number {
   if (limit === undefined || Number.isNaN(limit)) return SEARCH_LIMIT_DEFAULT;
   return Math.min(Math.max(Math.floor(limit), 1), SEARCH_LIMIT_MAX);
@@ -37,7 +37,7 @@ export interface SendArgs {
 }
 
 /**
- * Shared implementation of `session_search`, version-agnostic.
+ * Shared implementation of `session_search`.
  * Returns the rendered result string (the adapter wraps it into its own
  * tool-result envelope).
  */
