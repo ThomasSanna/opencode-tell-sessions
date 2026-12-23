@@ -1,9 +1,8 @@
 import type { SearchHit, SessionView } from "./model.js";
 
 /**
- * Pure, version-agnostic helpers. They operate exclusively on the normalized
- * {@link SessionView} type so they can be shared between the V1 and V2
- * runtime adapters without importing any OpenCode SDK.
+ * Pure helpers operating exclusively on the normalized {@link SessionView}
+ * type, with no dependency on the OpenCode SDK.
  */
 
 export type ResolveResult =
@@ -106,7 +105,7 @@ export function cropExcerpt(
   return `…${text.slice(start, end)}…`;
 }
 
-/** Concatenates non-synthetic text parts from a V1-style message. */
+/** Concatenates non-synthetic text parts from a message. */
 export function collectText(
   parts: readonly { type?: string; text?: string; synthetic?: boolean }[],
 ): string {

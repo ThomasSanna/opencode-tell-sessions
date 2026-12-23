@@ -55,7 +55,7 @@ plugin to your `opencode.json`:
 
 ```json
 {
-  "plugin": ["./src/index.ts"]
+  "plugins": ["./src/index.ts"]
 }
 ```
 
@@ -63,9 +63,11 @@ plugin to your `opencode.json`:
 
 | Path | Purpose |
 |---|---|
-| `src/index.ts` | Plugin entry. Exports ONLY `plugin` and `export default plugin` — the OpenCode v1 loader iterates every exported function as a candidate plugin, so no other export is allowed here. |
+| `src/index.ts` | V2 plugin entry. Exports the default `Plugin.define` object only. |
+| `src/adapters/v2.ts` | V2 adapter: registers both tools via `ctx.tool.transform` with Zod (Standard Schema) inputs and `{ content }` results. |
+| `src/runtime/v2.ts` | V2 runtime adapter: `send` via `ctx.session.prompt`; list/messages via a lazily-created full client (`@opencode/client/service`). |
 | `src/helpers.ts` | Pure helper functions (`toHit`, `formatSessionLine`, `resolveTarget`, `formatDM`, ...). Tested directly. |
-| `test/` | Bun unit tests (`smoke`, `helpers`, `search`, `send`). |
+| `test/` | Bun unit tests (`smoke`, `v2-adapter`, `helpers`, `search`, `send`, `service`, `text`). |
 | `.opencode/` | Skills and slash commands shipped with the project. |
 | `docs/` | Internal design specs and plans. |
 

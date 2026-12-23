@@ -1,6 +1,6 @@
-import type { SessionInfo, SessionMessageInfo } from "@opencode-ai/client";
-import { OpenCode } from "@opencode-ai/client";
-import { Service } from "@opencode-ai/client/service";
+import type { SessionInfo, SessionMessageInfo } from "@opencode/client";
+import { OpenCode } from "@opencode/client";
+import { Service } from "@opencode/client/service";
 import { collectText } from "../helpers.js";
 import type { SessionView } from "../model.js";
 import type { SessionRuntime } from "../runtime.js";
@@ -29,11 +29,11 @@ function messageText(msg: SessionMessageInfo): string {
 /**
  * Runtime adapter for OpenCode V2.
  *
- * The plugin context only exposes `ctx.session.prompt` (used for sending).
- * Listing sessions and reading messages require the full client, which we
- * build lazily against the local service via `@opencode-ai/client/service`.
- * The client is cached and created on first use so the plugin still works
- * for sending even if the service cannot be reached.
+ * Sending uses `ctx.session.prompt`. Listing sessions and reading messages
+ * require the full client, which we build lazily against the local service
+ * via `@opencode/client/service`. The client is cached and created on first
+ * use so the plugin still works for sending even if the service cannot be
+ * reached.
  */
 export function createV2Runtime(ctx: V2PromptCapable): SessionRuntime {
   let clientPromise: Promise<ReturnType<typeof OpenCode.make>> | undefined;

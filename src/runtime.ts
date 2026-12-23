@@ -1,12 +1,9 @@
 import type { SessionView } from "./model.js";
 
 /**
- * Minimal session access contract implemented by each OpenCode runtime.
- *
- * The two supported runtimes — V1 (legacy `@opencode-ai/sdk` client) and V2
- * (`@opencode-ai/client` / plugin context) — expose the same three operations
- * but with different SDKs and data shapes. The adapters hide those differences
- * behind this interface so the tool logic in `service.ts` stays version-agnostic.
+ * Minimal session access contract implemented by the OpenCode V2 runtime
+ * adapter. Keeping this interface independent of the SDK lets the tool logic
+ * in `service.ts` stay testable with in-memory fakes.
  */
 export interface SessionRuntime {
   /** All sessions the server knows about, as normalized views. */

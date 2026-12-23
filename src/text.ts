@@ -1,6 +1,6 @@
 /**
- * Shared, user-facing tool text used by both the V1 and V2 adapters so the
- * tool descriptions and error rendering cannot drift between runtimes.
+ * Shared, user-facing tool text used by the adapter and tests so the tool
+ * descriptions and error rendering stay in sync.
  */
 
 export const SEARCH_TOOL_DESCRIPTION =

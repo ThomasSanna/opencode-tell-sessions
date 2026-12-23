@@ -9,10 +9,12 @@ updates:
     labels:
       - "dependencies"
     versioning-strategy: "increase-if-necessary"
+    groups:
+      # @opencode/client and @opencode/plugin must move together to match the host.
+      opencode:
+        patterns:
+          - "@opencode/*"
     ignore:
-      # zod is pinned EXACTLY (4.1.8, no caret): a dual-copy mismatch with
-      # @opencode-ai/plugin breaks the plugin at runtime. Never bump.
-      - dependency-name: "zod"
       # typescript 6.x/7.x fails the strict typecheck; keep on 5.x for now.
       - dependency-name: "typescript"
         versions: [">=6.0.0"]
